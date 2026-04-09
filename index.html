@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeughauskeller Zürich — Traditionsgaststätte seit 1926 am Paradeplatz</title>
+<meta name="description" content="Zürichs bekanntestes Traditionslokal im historischen Zeughaus von 1487. Am Paradeplatz — täglich 11:30–23:00. Wienerschnitzel, Kalbsgeschnetzeltes, Zürcher Küche.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090c12;
+    --surface: #0f1420;
+    --surface2: #141a28;
+    --accent: #3A4A6B;
+    --accent-light: #5068A0;
+    --accent-border: rgba(58,74,107,0.38);
+    --accent-glow: rgba(58,74,107,0.12);
+    --text: #dde3f0;
+    --text-muted: #7a8aaa;
+    --gold: #C9A55A;
+    --gold-border: rgba(201,165,90,0.3);
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* ── PRELOADER ── */
+  #preloader {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--bg);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 1.6rem;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+  }
+  #preloader.hidden { opacity: 0; visibility: hidden; }
+
+  .preloader-shield {
+    width: 56px; height: 64px;
+    border: 2px solid var(--accent-border);
+    clip-path: polygon(0 0, 100% 0, 100% 65%, 50% 100%, 0 65%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    animation: shield-pulse 2s ease-in-out infinite;
+  }
+  .preloader-shield::before {
+    content: '';
+    position: absolute; inset: 8px;
+    clip-path: polygon(0 0, 100% 0, 100% 65%, 50% 100%, 0 65%);
+    border: 1px solid var(--accent-border);
+    animation: shield-pulse 2s ease-in-out infinite reverse;
+  }
+  .preloader-shield .ps-inner {
+    font-size: 1.4rem;
+    z-index: 1;
+  }
+  @keyframes shield-pulse {
+    0%, 100% { border-color: var(--accent-border); }
+    50% { border-color: var(--accent-light); box-shadow: 0 0 20px var(--accent-glow); }
+  }
+  .preloader-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    letter-spacing: 0.22em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .preloader-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(90,104,160,0.6);
+    letter-spacing: 0.15em;
+  }
+  .preloader-line {
+    width: 100px; height: 1px;
+    background: var(--accent-border);
+    position: relative; overflow: hidden;
+  }
+  .preloader-line::after {
+    content: '';
+    position: absolute; top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    animation: sweep 1.8s ease-in-out infinite;
+  }
+  @keyframes sweep { 0% { left: -100%; } 100% { left: 100%; } }
+
+  /* ── SCROLL PROGRESS ── */
+  #scroll-progress {
+    position: fixed; top: 0; left: 0;
+    height: 2px; width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    z-index: 1000;
+    transition: width 0.1s linear;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.4rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.4s ease, padding 0.4s ease, backdrop-filter 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(9,12,18,0.93);
+    backdrop-filter: blur(12px);
+    padding: 0.9rem 3rem;
+    border-bottom: 1px solid var(--accent-border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    padding: 0.5rem 1.2rem;
+    border: 1px solid var(--gold-border) !important;
+    color: var(--gold) !important;
+    border-radius: 2px;
+    transition: background 0.2s, color 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold) !important; color: var(--bg) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 100vh; min-height: 640px;
+    display: flex; align-items: flex-end;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=85');
+    background-size: cover;
+    background-position: center 40%;
+    transform: scale(1.05);
+    transition: transform 10s ease-out;
+  }
+  .hero-bg.loaded { transform: scale(1); }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(9,12,18,0.3) 0%,
+      rgba(9,12,18,0.15) 40%,
+      rgba(9,12,18,0.7) 75%,
+      rgba(9,12,18,0.97) 100%
+    );
+  }
+
+  /* Shield crest — wappenförmig */
+  .hero-crest {
+    position: absolute;
+    top: 18vh; right: 7vw;
+    width: 120px; height: 138px;
+    clip-path: polygon(0 0, 100% 0, 100% 65%, 50% 100%, 0 65%);
+    border: 1px solid var(--gold-border);
+    background: rgba(9,12,18,0.5);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 0.2rem;
+    backdrop-filter: blur(4px);
+  }
+  .hero-crest .hc-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .hero-crest .hc-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(201,165,90,0.6);
+  }
+
+  /* Decorative crossed lines — weapon motif */
+  .hero-cross {
+    position: absolute;
+    top: 14vh; left: 5vw;
+    width: 80px; height: 80px;
+    opacity: 0.15;
+  }
+  .hero-cross::before,
+  .hero-cross::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+    transform-origin: center;
+  }
+  .hero-cross::before { transform: translateY(-50%) rotate(45deg); }
+  .hero-cross::after { transform: translateY(-50%) rotate(-45deg); }
+
+  /* Steel line at bottom of hero */
+  .hero-steel-line {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg,
+      transparent,
+      var(--accent) 25%,
+      var(--accent-light) 50%,
+      var(--accent) 75%,
+      transparent
+    );
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 6vw 6rem;
+    max-width: 820px;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.4rem, 7.5vw, 6.8rem);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.6rem;
+  }
+  .hero-title em { font-style: italic; color: var(--accent-light); }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 0.9rem 2.2rem;
+    background: var(--accent);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border: none; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent-light); }
+  .btn-gold {
+    padding: 0.9rem 2.2rem;
+    border: 1px solid var(--gold-border);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-gold:hover { background: var(--gold); color: var(--bg); }
+
+  /* ── HERITAGE BAR ── */
+  .heritage-bar {
+    background: var(--surface2);
+    border-top: 1px solid var(--accent-border);
+    border-bottom: 1px solid var(--accent-border);
+    padding: 1.2rem 6vw;
+    display: flex; align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .heritage-item {
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .heritage-item .hi-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .heritage-item .hi-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  .heritage-divider {
+    width: 1px; height: 36px;
+    background: var(--accent-border);
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 5rem 6vw; }
+  .section-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-eyebrow::before {
+    content: ''; width: 24px; height: 1px;
+    background: var(--accent-light);
+  }
+  .section-eyebrow.gold-eye { color: var(--gold); }
+  .section-eyebrow.gold-eye::before { background: var(--gold); }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 0.8rem;
+  }
+  .section-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    max-width: 55ch;
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── HISTORY ── */
+  .history-section { background: var(--surface); }
+  .history-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4.5rem;
+    align-items: center;
+    max-width: 1100px;
+  }
+  .history-body p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.85;
+    margin-bottom: 1.2rem;
+  }
+  .history-body strong { color: var(--text); font-weight: 400; }
+  .history-quote {
+    margin: 2rem 0;
+    padding: 1.6rem 2rem;
+    border-left: 3px solid var(--gold);
+    background: var(--surface2);
+  }
+  .history-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text) !important;
+    margin: 0 !important;
+    line-height: 1.4;
+  }
+  .history-quote span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted) !important;
+    margin-top: 0.6rem;
+  }
+  .history-image-wrap {
+    position: relative;
+    height: 520px;
+  }
+  .history-img-main {
+    width: 85%; height: 380px;
+    object-fit: cover;
+    position: absolute;
+    bottom: 0; right: 0;
+    filter: brightness(0.8) saturate(0.9);
+  }
+  .history-img-accent {
+    width: 55%; height: 220px;
+    object-fit: cover;
+    position: absolute;
+    top: 0; left: 0;
+    border: 4px solid var(--surface);
+    filter: brightness(0.75) saturate(0.85);
+  }
+  .history-year-box {
+    position: absolute;
+    bottom: 30px; left: 20px;
+    background: var(--bg);
+    border: 1px solid var(--gold-border);
+    padding: 0.8rem 1.2rem;
+    backdrop-filter: blur(4px);
+    pointer-events: none;
+  }
+  .history-year-box .hyb-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+  .history-year-box .hyb-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: block;
+    margin-top: 0.2rem;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline-section { background: var(--bg); }
+  .timeline { max-width: 700px; }
+  .timeline-item {
+    display: flex; gap: 1.5rem;
+    margin-bottom: 2.4rem;
+    align-items: flex-start;
+  }
+  .timeline-item:last-child { margin-bottom: 0; }
+  .tl-left {
+    flex-shrink: 0;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 0;
+  }
+  .tl-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .tl-dot {
+    width: 1px;
+    flex: 1;
+    min-height: 40px;
+    background: var(--accent-border);
+    margin-top: 0.4rem;
+  }
+  .tl-right h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: 0.4rem;
+  }
+  .tl-right p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ── GALLERY ── */
+  .gallery-section { background: var(--surface); padding-bottom: 0; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: 270px 270px;
+    gap: 5px;
+    margin-top: 2.5rem;
+  }
+  .gallery-grid img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.78) saturate(0.85);
+    transition: filter 0.4s;
+    display: block;
+  }
+  .gallery-grid img:hover { filter: brightness(0.95) saturate(1); }
+  .g1 { grid-column: 1 / 5; grid-row: 1 / 2; }
+  .g2 { grid-column: 5 / 8; grid-row: 1 / 3; }
+  .g3 { grid-column: 8 / 13; grid-row: 1 / 2; }
+  .g4 { grid-column: 1 / 5; grid-row: 2 / 3; }
+  .g5 { grid-column: 8 / 13; grid-row: 2 / 3; }
+
+  /* ── SPEISEKARTE ── */
+  .menu-section { background: var(--bg); }
+  .menu-signature {
+    background: var(--surface2);
+    border: 1px solid var(--gold-border);
+    padding: 2.4rem;
+    margin-bottom: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: center;
+  }
+  .ms-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 400;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+    line-height: 1.2;
+  }
+  .ms-content p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    max-width: 55ch;
+    line-height: 1.7;
+  }
+  .ms-badge {
+    border: 1px solid var(--gold-border);
+    padding: 1rem 1.4rem;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .ms-badge .msb-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+  .ms-badge .msb-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: block;
+    margin-top: 0.3rem;
+  }
+
+  .menu-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--accent-border);
+    border: 1px solid var(--accent-border);
+  }
+  .menu-col { background: var(--surface); padding: 0; }
+  .menu-col-header {
+    padding: 1rem 1.8rem;
+    border-bottom: 1px solid var(--accent-border);
+    background: var(--surface2);
+  }
+  .menu-col-header h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--accent-light);
+    letter-spacing: 0.04em;
+  }
+  .menu-item {
+    padding: 1.2rem 1.8rem;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    transition: background 0.2s;
+  }
+  .menu-item:hover { background: var(--surface2); }
+  .menu-item:last-child { border-bottom: none; }
+  .menu-item .mi-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    margin-bottom: 0.25rem;
+  }
+  .menu-item .mi-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── ARCHITEKTUR SECTION ── */
+  .architektur-section {
+    background: var(--accent);
+    padding: 4rem 6vw;
+  }
+  .arch-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1100px;
+  }
+  .arch-text .section-eyebrow { color: rgba(255,255,255,0.65); }
+  .arch-text .section-eyebrow::before { background: rgba(255,255,255,0.4); }
+  .arch-text .section-title { color: var(--white); }
+  .arch-text p {
+    color: rgba(255,255,255,0.78);
+    font-size: 0.94rem;
+    line-height: 1.82;
+    margin-bottom: 1rem;
+  }
+  .arch-features {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .arch-feature {
+    display: flex; gap: 1rem;
+    align-items: flex-start;
+    background: rgba(0,0,0,0.18);
+    padding: 1.2rem;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .arch-feature .af-icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .arch-feature h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 0.25rem;
+  }
+  .arch-feature p {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* ── PANORAMA ── */
+  .panorama {
+    height: 400px;
+    background-image: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1800&q=85');
+    background-size: cover;
+    background-position: center 60%;
+    background-attachment: fixed;
+    position: relative;
+  }
+  .panorama-overlay {
+    position: absolute; inset: 0;
+    background: rgba(9,12,18,0.65);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 0.8rem;
+  }
+  .panorama-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .panorama-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--white);
+    text-align: center;
+    max-width: 700px;
+    padding: 0 2rem;
+    line-height: 1.3;
+  }
+  .panorama-attr {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ── ÖFFNUNGSZEITEN ── */
+  .hours-section { background: var(--surface); }
+  .hours-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 4rem;
+    max-width: 950px;
+    align-items: start;
+  }
+
+  /* Hours highlight box */
+  .hours-highlight {
+    background: var(--surface2);
+    border: 1px solid var(--accent-border);
+    padding: 1.6rem 2rem;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1.5rem;
+  }
+  .hours-highlight .hh-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+  .hours-highlight .hh-text h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--accent-light);
+    margin-bottom: 0.25rem;
+  }
+  .hours-highlight .hh-text p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .hours-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-row .day { font-size: 0.85rem; color: var(--text-muted); }
+  .hours-row .time {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--text);
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 1.4rem; }
+  .ci-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .ci-icon {
+    width: 36px; height: 36px;
+    border: 1px solid var(--accent-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    color: var(--accent-light);
+  }
+  .ci-label {
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .ci-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .ci-value a { color: var(--text); text-decoration: none; }
+  .ci-value a:hover { color: var(--accent-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--accent-border);
+    padding: 3rem 6vw;
+    display: flex; align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: var(--text-muted);
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(122,138,170,0.4);
+    letter-spacing: 0.06em;
+  }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a {
+    font-size: 0.75rem;
+    color: rgba(122,138,170,0.5);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--text-muted); }
+
+  /* ── BACK TO TOP ── */
+  #back-to-top {
+    position: fixed; bottom: 2rem; right: 2rem;
+    width: 44px; height: 44px;
+    background: var(--accent);
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transform: translateY(10px);
+    transition: opacity 0.3s, transform 0.3s, background 0.2s;
+    z-index: 50;
+    color: white; font-size: 1.1rem;
+  }
+  #back-to-top.visible { opacity: 1; transform: translateY(0); }
+  #back-to-top:hover { background: var(--accent-light); }
+
+  /* ── COOKIE BANNER ── */
+  #cookie-banner {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(9,12,18,0.97);
+    border-top: 1px solid var(--accent-border);
+    backdrop-filter: blur(12px);
+    padding: 1.2rem 4vw;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1.5rem; flex-wrap: wrap;
+    z-index: 999;
+    transform: translateY(0);
+    transition: transform 0.4s ease;
+  }
+  #cookie-banner.hidden { transform: translateY(100%); }
+  #cookie-banner p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    max-width: 65ch;
+    line-height: 1.5;
+  }
+  #cookie-banner p a { color: var(--accent-light); text-decoration: none; }
+  #cookie-accept {
+    padding: 0.6rem 1.6rem;
+    background: var(--accent);
+    color: white; border: none; cursor: pointer;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  #cookie-accept:hover { background: var(--accent-light); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.2rem; }
+    nav.scrolled { padding: 0.7rem 1.2rem; }
+    .nav-links { display: none; }
+    section { padding: 3.5rem 5vw; }
+    .history-grid,
+    .arch-inner,
+    .hours-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .history-image-wrap { height: 320px; }
+    .history-img-main { width: 100%; height: 260px; position: relative; }
+    .history-img-accent { display: none; }
+    .history-year-box { bottom: 10px; left: 10px; }
+    .menu-cols { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(6, 1fr); grid-template-rows: 200px 200px; }
+    .g1 { grid-column: 1 / 5; }
+    .g2 { grid-column: 5 / 7; grid-row: 1 / 3; }
+    .g3 { grid-column: 1 / 4; grid-row: 2 / 3; }
+    .g4 { display: none; }
+    .g5 { grid-column: 4 / 7; grid-row: 2 / 3; }
+    .panorama { background-attachment: scroll; }
+    .hero-crest { display: none; }
+    .menu-signature { grid-template-columns: 1fr; }
+    footer { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  }
+  @media (max-width: 600px) {
+    .heritage-bar { flex-direction: column; gap: 0.8rem; }
+    .heritage-divider { width: 60px; height: 1px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="preloader-shield">
+    <span class="ps-inner">⚔</span>
+  </div>
+  <div class="preloader-text">Zeughauskeller</div>
+  <div class="preloader-year">Zürich · Seit 1926</div>
+  <div class="preloader-line"></div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div id="scroll-progress"></div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">Zeughaus<span>keller</span></a>
+  <ul class="nav-links">
+    <li><a href="#geschichte">Geschichte</a></li>
+    <li><a href="#speisekarte">Speisekarte</a></li>
+    <li><a href="#architektur">Das Gebäude</a></li>
+    <li><a href="#besuchen" class="nav-cta">Reservieren</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="start">
+  <div class="hero-bg" id="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-cross"></div>
+  <div class="hero-crest">
+    <span class="hc-year">1487</span>
+    <span class="hc-label">Erbaut</span>
+  </div>
+  <div class="hero-steel-line"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Bahnhofstrasse · Paradeplatz · Zürich</div>
+    <h1 class="hero-title">
+      Geschichte im<br>
+      <em>Herzen Zürichs.</em>
+    </h1>
+    <p class="hero-subtitle">Im ehemaligen Waffenarsenal der Stadt — täglich herzhafte Zürcher Küche seit 1926.</p>
+    <div class="hero-actions">
+      <a href="#speisekarte" class="btn-primary">Zur Speisekarte</a>
+      <a href="#besuchen" class="btn-gold">Tisch reservieren</a>
+    </div>
+  </div>
+</section>
+
+<!-- HERITAGE BAR -->
+<div class="heritage-bar">
+  <div class="heritage-item">
+    <span class="hi-num">1487</span>
+    <span class="hi-label">Gebäude<br>erbaut</span>
+  </div>
+  <div class="heritage-divider"></div>
+  <div class="heritage-item">
+    <span class="hi-num">1926</span>
+    <span class="hi-label">Restaurant<br>eröffnet</span>
+  </div>
+  <div class="heritage-divider"></div>
+  <div class="heritage-item">
+    <span class="hi-num">1200</span>
+    <span class="hi-label">Sitzplätze<br>im Haus</span>
+  </div>
+  <div class="heritage-divider"></div>
+  <div class="heritage-item">
+    <span class="hi-num">11</span>
+    <span class="hi-label">Sprachen auf<br>der Speisekarte</span>
+  </div>
+</div>
+
+<!-- GESCHICHTE -->
+<section class="history-section" id="geschichte">
+  <div class="history-grid">
+    <div class="history-body reveal">
+      <div class="section-eyebrow gold-eye">Geschichte</div>
+      <h2 class="section-title">Vom Arsenal<br>zur Gaststätte</h2>
+
+      <p>Das Gebäude an der Bahnhofstrasse 28a trägt Geschichte in seinen Mauern — buchstäblich. Das <strong>Zeughaus der Stadt Zürich</strong>, 1487 errichtet, diente Jahrhunderte lang als Lager für Waffen und Rüstungen der Stadtmiliz. Die massiven Grundmauern, die gewölbten Decken, die raumhohen Haken — all das erinnert noch heute an diese Vergangenheit.</p>
+
+      <p>1926 wurde der historische Bau in ein Restaurant umgewandelt. Die <strong>Rüstungen, Hellebarden und Schwerter</strong>, die noch immer die Wände zieren, sind keine Dekoration — sie sind Originalbestände aus dem Arsenal, die das Lokal zu einem einzigartigen Zeitdokument machen.</p>
+
+      <div class="history-quote">
+        <p>„Herzhafte Gerichte mit Tradition — am Paradeplatz, wo Zürich zu Hause ist."</p>
+        <span>— Zeughauskeller Zürich</span>
+      </div>
+
+      <p>Direkt am Paradeplatz gelegen — dem Herz des Zürcher Finanzplatzes — ist der Zeughauskeller heute eines der <strong>bekanntesten Traditionslokale der Schweiz</strong>. Wer Zürich wirklich kennenlernen will, kommt hierher.</p>
+    </div>
+    <div class="history-image-wrap reveal">
+      <img class="history-img-main" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80" alt="Zeughauskeller Innenraum">
+      <img class="history-img-accent" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="Historisches Zürich">
+      <div class="history-year-box">
+        <span class="hyb-year">1487</span>
+        <span class="hyb-label">Stadtarsenal Zürich</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section" id="timeline">
+  <div class="section-eyebrow reveal">Chronik</div>
+  <h2 class="section-title reveal">Fünf Jahrhunderte<br>Stadtgeschichte</h2>
+  <div class="timeline reveal">
+    <div class="timeline-item">
+      <div class="tl-left">
+        <div class="tl-year">1487</div>
+        <div class="tl-dot"></div>
+      </div>
+      <div class="tl-right">
+        <h3>Das Zeughaus wird erbaut</h3>
+        <p>Die Stadt Zürich errichtet am heutigen Paradeplatz ein massives Waffenarsenal. Die Grundmauern und Gewölbe aus dieser Zeit sind bis heute erhalten.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-left">
+        <div class="tl-year">19. Jh.</div>
+        <div class="tl-dot"></div>
+      </div>
+      <div class="tl-right">
+        <h3>Ende der Militärnutzung</h3>
+        <p>Mit der Modernisierung des Schweizer Militärwesens verliert das Zeughaus seine ursprüngliche Funktion. Die historischen Waffen und Rüstungen verbleiben im Gebäude.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-left">
+        <div class="tl-year">1926</div>
+        <div class="tl-dot"></div>
+      </div>
+      <div class="tl-right">
+        <h3>Eröffnung als Restaurant</h3>
+        <p>Das historische Arsenal wird zum Gastlokal umgebaut. Die original Rüstungen, Hellebarden und Schwerter bleiben als lebendige Dekoration an den Wänden.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-left">
+        <div class="tl-year">Heute</div>
+      </div>
+      <div class="tl-right">
+        <h3>Zürichs bekanntestes Traditionslokal</h3>
+        <p>Mit über 1.200 Sitzplätzen, täglich durchgehend warmer Küche und der Speisekarte in 11 Sprachen ist der Zeughauskeller ein Fixpunkt im Zürcher Stadtleben.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="galerie">
+  <div class="section-eyebrow reveal">Impressionen</div>
+  <h2 class="section-title reveal">Im historischen<br>Gewölbe</h2>
+  <div class="gallery-grid reveal">
+    <img class="g1" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900&q=80" alt="Zürcher Küche">
+    <img class="g2" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=85" alt="Gastraum">
+    <img class="g3" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&q=80" alt="Speisen">
+    <img class="g4" src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=700&q=80" alt="Detail">
+    <img class="g5" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80" alt="Ambiente">
+  </div>
+</section>
+
+<!-- SPEISEKARTE -->
+<section class="menu-section" id="speisekarte">
+  <div class="section-eyebrow reveal">Speisekarte</div>
+  <h2 class="section-title reveal">Zürcher Küche —<br>Klassisch & Herzlich</h2>
+  <p class="section-subtitle reveal">Durchgehend warme Küche von 11:30 bis 22:00 Uhr</p>
+
+  <div class="menu-signature reveal">
+    <div class="ms-content">
+      <h3>Wienerschnitzel Cordon Bleu — Das Signature-Gericht</h3>
+      <p>Das Herzstück der Zürcher Küche — panniert, goldbraun gebacken, und im Zeughauskeller seit Jahrzehnten nach bewährtem Rezept. Zum Wiener kommt Cordon Bleu: gefüllt mit Käse und Schinken, knusprig und saftig zugleich.</p>
+    </div>
+    <div class="ms-badge">
+      <span class="msb-num">∼100</span>
+      <span class="msb-label">Jahre Rezept</span>
+    </div>
+  </div>
+
+  <div class="menu-cols reveal">
+    <div class="menu-col">
+      <div class="menu-col-header"><h3>Fleischgerichte</h3></div>
+      <div class="menu-item">
+        <div class="mi-name">Wienerschnitzel Cordon Bleu</div>
+        <div class="mi-desc">Gefüllt mit Käse und Kochschinken, paniert, in Butter goldbraun gebraten</div>
+      </div>
+      <div class="menu-item">
+        <div class="mi-name">Kalbsgeschnetzeltes Zürich Art</div>
+        <div class="mi-desc">Zarter Kalbsstreifen in Rahmsauce mit Rösti — das Symbol der Zürcher Küche</div>
+      </div>
+      <div class="menu-item">
+        <div class="mi-name">Kalbsleber auf Berliner Art</div>
+        <div class="mi-desc">Mit Äpfeln und Zwiebeln — klassisch und aromatisch</div>
+      </div>
+      <div class="menu-item">
+        <div class="mi-name">Schweinshaxe</div>
+        <div class="mi-desc">Zart geschmorte Haxe, knusprige Kruste, Sauerkraut und Kartoffelstock</div>
+      </div>
+    </div>
+    <div class="menu-col">
+      <div class="menu-col-header"><h3>Schweizer Klassiker</h3></div>
+      <div class="menu-item">
+        <div class="mi-name">Kalbsbratwurst</div>
+        <div class="mi-desc">Zürichs eigene St.-Galler Bratwurst — sanft gegrillt, mit Zwiebelsauce und Rösti</div>
+      </div>
+      <div class="menu-item">
+        <div class="mi-name">Bauernbratwurst</div>
+        <div class="mi-desc">Grobe Bratwurst nach Hausrezept — kräftig und würzig</div>
+      </div>
+      <div class="menu-item">
+        <div class="mi-name">Rösti</div>
+        <div class="mi-desc">Knusprig gebratene Kartoffelrösti — die Beilage schlechthin in Zürich</div>
+      </div>
+      <div class="menu-item">
+        <div class="mi-name">Mittagsmenü</div>
+        <div class="mi-desc">Täglich wechselndes Lunch-Menü — schnell, herzlich, preiswert</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITEKTUR -->
+<section class="architektur-section" id="architektur">
+  <div class="arch-inner">
+    <div class="arch-text reveal">
+      <div class="section-eyebrow">Das Gebäude</div>
+      <h2 class="section-title">Rüstungen an<br>den Wänden</h2>
+      <p>Was in anderen Restaurants Kunstdrucke wären, sind hier Originalwaffen aus dem Stadtarsenal: Hellebarden, Schwerter, Armbrüste und Rüstungen aus dem 15. und 16. Jahrhundert. Keine Deko — Geschichte.</p>
+      <p>Die massiven Gewölbedecken, die tiefen Fensterschächte und die steinernen Böden erzählen von einer Zeit, als dieses Gebäude das militärische Herzstück der Stadt war. Heute speisen hier täglich Hunderte — inmitten dieser Geschichte.</p>
+    </div>
+    <div class="arch-features reveal">
+      <div class="arch-feature">
+        <span class="af-icon">⚔</span>
+        <div>
+          <h4>Original-Arsenal-Dekor</h4>
+          <p>Hellebarden, Schwerter und Rüstungen aus dem 15./16. Jh. direkt an den Wänden</p>
+        </div>
+      </div>
+      <div class="arch-feature">
+        <span class="af-icon">🏛</span>
+        <div>
+          <h4>Gotisches Gewölbe</h4>
+          <p>Die Gewölbedecken von 1487 sind vollständig erhalten — einzigartiges Ambiente</p>
+        </div>
+      </div>
+      <div class="arch-feature">
+        <span class="af-icon">📍</span>
+        <div>
+          <h4>Paradeplatz — Zentrum Zürichs</h4>
+          <p>Direkt beim Paradeplatz, dem Mittelpunkt des Zürcher Finanzplatzes, in bester Lage</p>
+        </div>
+      </div>
+      <div class="arch-feature">
+        <span class="af-icon">🌍</span>
+        <div>
+          <h4>Speisekarte in 11 Sprachen</h4>
+          <p>Offen für die Welt — Gäste aus allen Ländern willkommen</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PANORAMA -->
+<div class="panorama">
+  <div class="panorama-overlay">
+    <div class="panorama-label">Bahnhofstrasse · Zürich</div>
+    <div class="panorama-quote">„Wo Geschichte auf den Tisch kommt."</div>
+    <div class="panorama-attr">— Zeughauskeller Zürich seit 1926</div>
+  </div>
+</div>
+
+<!-- ÖFFNUNGSZEITEN -->
+<section class="hours-section" id="besuchen">
+  <div class="section-eyebrow reveal">Besuchen</div>
+  <h2 class="section-title reveal">Öffnungszeiten<br>& Kontakt</h2>
+
+  <div class="hours-layout reveal">
+    <div>
+      <div class="hours-highlight">
+        <span class="hh-icon">🍽</span>
+        <div class="hh-text">
+          <h4>Durchgehend warme Küche</h4>
+          <p>Täglich von 11:30 bis 22:00 Uhr — keine Mittagspause, kein langes Warten.</p>
+        </div>
+      </div>
+      <div class="hours-row">
+        <span class="day">Montag – Sonntag</span>
+        <span class="time">11:30 – 23:00</span>
+      </div>
+      <div class="hours-row" style="padding-top: 1rem; border-bottom: none;">
+        <span class="day" style="font-size:0.8rem; color: var(--text-muted);">Warme Küche</span>
+        <span class="time" style="font-size:0.9rem; color: var(--text-muted);">11:30 – 22:00</span>
+      </div>
+    </div>
+
+    <div class="contact-info">
+      <div class="ci-item">
+        <div class="ci-icon">📍</div>
+        <div>
+          <span class="ci-label">Adresse</span>
+          <div class="ci-value">Bahnhofstrasse 28a (beim Paradeplatz)<br>CH-8001 Zürich</div>
+        </div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-icon">📞</div>
+        <div>
+          <span class="ci-label">Telefon</span>
+          <div class="ci-value"><a href="tel:+41442201515">+41 44 220 15 15</a></div>
+        </div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-icon">🌐</div>
+        <div>
+          <span class="ci-label">Website</span>
+          <div class="ci-value"><a href="https://www.zeughauskeller.ch" target="_blank">www.zeughauskeller.ch</a></div>
+        </div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-icon">🚇</div>
+        <div>
+          <span class="ci-label">Anreise</span>
+          <div class="ci-value">Tram: Paradeplatz (Linien 6, 7, 11, 13)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Zeughaus<span>keller</span></div>
+  <div class="footer-copy">© 2026 Zeughauskeller · Bahnhofstrasse 28a · CH-8001 Zürich</div>
+  <div class="footer-links">
+    <a href="#">Impressum</a>
+    <a href="#">Datenschutz</a>
+    <a href="#">Reservierung</a>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="back-to-top" aria-label="Nach oben">↑</button>
+
+<!-- COOKIE BANNER -->
+<div id="cookie-banner">
+  <p>Diese Website verwendet Cookies für ein optimales Erlebnis. Mit der weiteren Nutzung stimmen Sie unserer <a href="#">Datenschutzerklärung</a> zu.</p>
+  <button id="cookie-accept">Akzeptieren</button>
+</div>
+
+<script>
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('preloader').classList.add('hidden');
+      document.getElementById('hero-bg').classList.add('loaded');
+    }, 1000);
+  });
+
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    document.getElementById('scroll-progress').style.width = ((scrollTop / docHeight) * 100) + '%';
+    document.getElementById('main-nav').classList.toggle('scrolled', scrollTop > 60);
+    document.getElementById('back-to-top').classList.toggle('visible', scrollTop > 500);
+  });
+
+  document.getElementById('back-to-top').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  if (localStorage.getItem('cookie-accepted-zeughaus')) {
+    document.getElementById('cookie-banner').classList.add('hidden');
+  }
+  document.getElementById('cookie-accept').addEventListener('click', () => {
+    localStorage.setItem('cookie-accepted-zeughaus', '1');
+    document.getElementById('cookie-banner').classList.add('hidden');
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
